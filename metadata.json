@@ -1,0 +1,6 @@
+{
+  "name": "Alfaaz Platform",
+  "description": "Official web platform for Alfaaz — My Words Matter. Independent youth media, satire, MUN & public speaking training, school & college workshops, and live cultural events.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
