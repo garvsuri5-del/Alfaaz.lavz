@@ -2,7 +2,6 @@
   run: |
     mkdir -p dist
     cp -r public/. dist/
-
 name: Deploy Alfaaz.lavz to GitHub Pages
 
 on:
