@@ -38,6 +38,10 @@ jobs:
           if [ -d public ]; then
             cp -rn public/. dist/
           fi
+          echo "--- Repo image check ---"
+          find . -maxdepth 4 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | sort
+          echo "--- dist check ---"
+          ls -la dist
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
