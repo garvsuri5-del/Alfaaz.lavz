@@ -1,0 +1,5 @@
+      - run: npm run build
+      - run: cp public/googleccd7d9fe47571592.html dist/googleccd7d9fe47571592.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
