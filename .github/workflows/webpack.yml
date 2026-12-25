@@ -32,7 +32,11 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
+      - run: npm run build
+      - run: cp googleccd7d9fe47571592.html dist/googleccd7d9fe47571592.html || cp public/googleccd7d9fe47571592.html dist/googleccd7d9fe47571592.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
       - id: deployment
         uses: actions/deploy-pages@v4
