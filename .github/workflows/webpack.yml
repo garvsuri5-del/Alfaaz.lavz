@@ -23,10 +23,6 @@ jobs:
           node-version: "22"
       - run: npm install --legacy-peer-deps
       - run: npm run build
-      - run: |
-          mkdir -p dist
-          if [ -f googleccd7d9fe47571592.html ]; then cp googleccd7d9fe47571592.html dist/; fi
-          if [ -f public/googleccd7d9fe47571592.html ]; then cp public/googleccd7d9fe47571592.html dist/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
