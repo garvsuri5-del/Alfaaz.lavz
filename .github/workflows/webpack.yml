@@ -23,6 +23,10 @@ jobs:
           node-version: "22"
       - run: npm install --legacy-peer-deps
       - run: npm run build
+      - run: |
+          mkdir -p dist
+          if [ -f googleccd7d9fe47571592.html ]; then cp googleccd7d9fe47571592.html dist/; fi
+          if [ -f public/googleccd7d9fe47571592.html ]; then cp public/googleccd7d9fe47571592.html dist/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
@@ -32,11 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      - run: npm run build
-      - run: cp googleccd7d9fe47571592.html dist/googleccd7d9fe47571592.html || cp public/googleccd7d9fe47571592.html dist/googleccd7d9fe47571592.html
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
-
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
