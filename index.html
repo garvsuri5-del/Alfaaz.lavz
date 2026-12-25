@@ -1,45 +1,72 @@
-<script>
-  (() => {
-    const mockEndpoints = ["geo-status", "form-metrics"];
-    const matches = (url) =>
-      typeof url === "string" && mockEndpoints.some((k) => url.includes(k));
-
-    const origFetch = window.fetch.bind(window);
-    window.fetch = async (input, init) => {
-      const url = typeof input === "string" ? input : input?.url || "";
-      if (matches(url)) {
-        return new Response(
-          JSON.stringify({ allowed: true, country: "IN", ok: true }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="google-site-verification"
+      content="xZi81ThrCIzKLHqgq6_wxLG3zDZ5puLWKxU3_FPT2-Q"
+    />
+    <title>Alfaaz Platform — My Words Matter</title>
+    <meta
+      name="description"
+      content="Alfaaz is a free, independent media outlet. From satire and live events to public speaking and youth workshops, Alfaaz gives young voices a place to be heard."
+    />
+    <meta property="og:title" content="Alfaaz Platform — My Words Matter" />
+    <meta
+      property="og:description"
+      content="A delegation · A voice · A movement. Independent media, creative culture, academic forums and events."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="./logo.png" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.__alfaazBootErrors = [];
+      window.addEventListener("error", function (event) {
+        window.__alfaazBootErrors.push(
+          event.message || (event.filename ? "Failed to load " + event.filename : "Unknown error")
         );
-      }
-      return origFetch(input, init);
-    };
-
-    const OrigXHR = window.XMLHttpRequest;
-    window.XMLHttpRequest = function () {
-      const xhr = new OrigXHR();
-      const origOpen = xhr.open.bind(xhr);
-      let targetUrl = "";
-      xhr.open = (method, url, ...rest) => {
-        targetUrl = String(url || "");
-        return origOpen(method, url, ...rest);
-      };
-      const origSend = xhr.send.bind(xhr);
-      xhr.send = (body) => {
-        if (matches(targetUrl)) {
-          Object.defineProperty(xhr, "status", { value: 200 });
-          Object.defineProperty(xhr, "readyState", { value: 4 });
-          Object.defineProperty(xhr, "responseText", {
-            value: JSON.stringify({ allowed: true, country: "IN", ok: true }),
-          });
-          xhr.onreadystatechange?.(new Event("readystatechange"));
-          xhr.onload?.(new ProgressEvent("load"));
-          return;
-        }
-        return origSend(body);
-      };
-      return xhr;
-    };
-  })();
-</script>
+      });
+      window.addEventListener("unhandledrejection", function (event) {
+        window.__alfaazBootErrors.push(
+          event.reason && event.reason.message ? event.reason.message : String(event.reason || "Promise rejection")
+        );
+      });
+    </script>
+  </head>
+  <body class="bg-[#050505] text-[#FAFAFA] antialiased selection:bg-[#C81D25] selection:text-white">
+    <div id="root"></div>
+    <script>
+      window.setTimeout(function () {
+        var root = document.getElementById("root");
+        if (!root || root.childElementCount > 0) return;
+        var errs = window.__alfaazBootErrors || [];
+        root.innerHTML =
+          '<main style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif;background:#050505;color:#fafafa;">' +
+            '<div style="max-width:520px;width:100%;border:1px solid #27272a;border-radius:16px;padding:24px;background:#09090b;">' +
+              '<img src="./logo.png" alt="Alfaaz Logo" style="width:72px;height:72px;object-fit:contain;border-radius:12px;margin-bottom:16px;" />' +
+              '<h1 style="margin:0 0 8px;font-size:20px;">Alfaaz failed to finish loading</h1>' +
+              '<p style="margin:0 0 16px;color:#a1a1aa;font-size:14px;line-height:1.5;">The page deployed, but the app bundle did not mount before timeout.</p>' +
+              (errs.length
+                ? '<pre style="white-space:pre-wrap;word-break:break-word;background:#18181b;padding:12px;border-radius:8px;color:#fca5a5;font-size:12px;margin:0 0 16px;">' +
+                  errs.join("\n") +
+                  "</pre>"
+                : "") +
+              '<button onclick="location.reload()" style="background:#C81D25;color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;">Reload page</button>' +
+            "</div>" +
+          "</main>";
+      }, 4500);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
